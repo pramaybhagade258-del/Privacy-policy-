@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Pramay Interactive</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --surface: #111116;
+      --border: #222230;
+      --accent: #e8c96e;
+      --accent-dim: rgba(232, 201, 110, 0.12);
+      --text: #d4d4e0;
+      --text-dim: #6b6b80;
+      --heading: #f0f0f8;
+      --mono: 'IBM Plex Mono', monospace;
+      --sans: 'Syne', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* Grid texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(232,201,110,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232,201,110,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 80px 32px 120px;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 64px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 40px;
+    }
+
+    .studio-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .studio-tag::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: var(--sans);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      color: var(--heading);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .meta {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+    }
+
+    .meta span {
+      color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 48px;
+      padding: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      position: relative;
+      transition: border-color 0.2s;
+    }
+
+    section:hover {
+      border-color: rgba(232, 201, 110, 0.25);
+    }
+
+    .section-num {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      opacity: 0.7;
+    }
+
+    h2 {
+      font-family: var(--sans);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--heading);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    p {
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    ul {
+      list-style: none;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    ul li {
+      font-size: 0.93rem;
+      color: var(--text);
+      padding: 10px 14px;
+      background: rgba(232, 201, 110, 0.05);
+      border-left: 2px solid var(--accent);
+      border-radius: 1px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    /* Highlight box */
+    .note-box {
+      background: var(--accent-dim);
+      border: 1px solid rgba(232, 201, 110, 0.3);
+      border-radius: 2px;
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--accent);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer-agree {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      letter-spacing: 0.05em;
+      line-height: 1.7;
+    }
+
+    .footer-agree strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .contact-link {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(232, 201, 110, 0.3);
+      transition: border-color 0.2s, color 0.2s;
+      font-family: var(--mono);
+      font-size: 0.88rem;
+    }
+
+    .contact-link:hover {
+      color: #fff;
+      border-color: #fff;
+    }
+
+    .footer-brand {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+
+    /* Fade-in animation */
+    section {
+      animation: fadeUp 0.4s ease both;
+    }
+    section:nth-child(1)  { animation-delay: 0.05s; }
+    section:nth-child(2)  { animation-delay: 0.10s; }
+    section:nth-child(3)  { animation-delay: 0.15s; }
+    section:nth-child(4)  { animation-delay: 0.20s; }
+    section:nth-child(5)  { animation-delay: 0.25s; }
+    section:nth-child(6)  { animation-delay: 0.30s; }
+    section:nth-child(7)  { animation-delay: 0.35s; }
+    section:nth-child(8)  { animation-delay: 0.40s; }
+    section:nth-child(9)  { animation-delay: 0.45s; }
+    section:nth-child(10) { animation-delay: 0.50s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .wrap { padding: 48px 20px 80px; }
+      section { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header>
+      <div class="studio-tag">Pramay Interactive</div>
+      <h1>Privacy Policy</h1>
+      <p class="meta">Effective Date: <span>14 April 2026</span></p>
+    </header>
+
+    <main>
+
+      <section>
+        <div class="section-num">§ 01</div>
+        <h2>Overview</h2>
+        <p>This game is an open-world physics playground. We do not require account creation and do not directly collect personal information such as your name, email address, or phone number.</p>
+      </section>
+
+      <section>
+        <div class="section-num">§ 02</div>
+        <h2>Third-Party Services</h2>
+        <p>We use Google AdMob to display advertisements. AdMob may automatically collect certain information to provide and improve ads.</p>
+      </section>
+
+      <section>
+        <div class="section-num">§ 03</div>
+        <h2>Information Collected</h2>
+        <p>Through AdMob, the following types of data may be collected:</p>
+        <ul>
+          <li>Device information (such as device model and operating system)</li>
+          <li>Advertising ID (used for ad personalization)</li>
+          <li>Approximate location (based on IP address)</li>
+          <li>App activity (such as interactions and usage)</li>
+          <li>Diagnostics and performance data (such as crash logs)</li>
+        </ul>
+        <div class="note-box">We do not control how this data is collected or used by AdMob.</div>
+      </section>
+
+      <section>
+        <div class="section-num">§ 04</div>
+        <h2>How Data is Used</h2>
+        <p>The collected data is used for:</p>
+        <ul>
+          <li>Showing relevant advertisements</li>
+          <li>Measuring ad performance</li>
+          <li>Improving app stability and performance</li>
+        </ul>
+      </section>
+
+      <section>
+        <div class="section-num">§ 05</div>
+        <h2>Data Sharing</h2>
+        <p>Data collected by AdMob may be shared with Google and its partners for advertising and analytics purposes.</p>
+      </section>
+
+      <section>
+        <div class="section-num">§ 06</div>
+        <h2>Data Security</h2>
+        <p>Data transmitted through AdMob is encrypted using standard industry practices.</p>
+      </section>
+
+      <section>
+        <div class="section-num">§ 07</div>
+        <h2>Children's Privacy</h2>
+        <p>This game is not specifically directed toward children under 13. If you are a parent or guardian and believe your child has provided personal data, please contact us.</p>
+      </section>
+
+      <section>
+        <div class="section-num">§ 08</div>
+        <h2>Your Choices</h2>
+        <p>You can limit ad personalization through your device settings (such as disabling personalized ads).</p>
+      </section>
+
+      <section>
+        <div class="section-num">§ 09</div>
+        <h2>Changes to This Policy</h2>
+        <p>We may update this Privacy Policy from time to time. Any changes will be reflected on this page.</p>
+      </section>
+
+      <section>
+        <div class="section-num">§ 10</div>
+        <h2>Contact</h2>
+        <p>If you have any questions about this Privacy Policy, you can reach us at:</p>
+        <br />
+        <a class="contact-link" href="mailto:pramayInteractive@gmail.com">pramayInteractive@gmail.com</a>
+      </section>
+
+    </main>
+
+    <footer>
+      <p class="footer-agree">
+        <strong>By using this game, you agree to this Privacy Policy.</strong>
+      </p>
+      <p class="footer-brand">© 2026 Pramay Interactive — All rights reserved</p>
+    </footer>
+
+  </div>
+</body>
+</html>
